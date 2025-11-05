@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell
+{% endblock %}
+
+{% block main %}
+    <form action="/sell" method="post">
+        <div class="mb-3">
+            <label for=symbol>Symbol</label>
+            <select name="symbol" id="symbol" class="form-control">
+                {% for stock in stocks %}
+                    <option value={{ stock.symbol }}>{{ stock.symbol }}</option>
+                {% endfor %}
+            </select>
+
+            <label for=shares>Shares</label>
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="shares" placeholder="Shares" type="text">
+        </div>
+        <button class="btn btn-primary" type="submit">Sell</button>
+    </form>
+
+{% endblock %}

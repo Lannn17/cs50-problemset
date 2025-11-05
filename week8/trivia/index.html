@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+            // Check the Part 1
+            document.addEventListener('DOMContentLoaded', function(){
+                let buttons = document.querySelectorAll('.incorrect');
+                let button = document.querySelector('.correct');
+
+                function resetColor(){
+                    buttons.forEach(function(button){
+                        button.style.backgroundColor = '';
+                    });
+                    button.style.backgroundColor = '';
+                }
+
+                buttons.forEach(function(button){
+                    button.addEventListener('click', function(){
+                        resetColor();
+                        button.style.backgroundColor = 'red';
+                        document.querySelector('#text1').innerHTML = 'Incorrect.';
+                    });
+                });
+                button.addEventListener('click', function(){
+                    resetColor();
+                    button.style.backgroundColor = 'green';
+                    document.querySelector('#text1').innerHTML = 'Correct!';
+                });
+                let input = document.querySelector('input');
+                let check = document.querySelector('#check');
+                check.addEventListener('click', function(){
+                    if (input.value == 'Argentina')
+                    {
+                        input.style.backgroundColor = 'green';
+                        document.querySelector('#text2').innerHTML = 'Correct!';
+                    }
+                    else
+                    {
+                        input.style.backgroundColor = 'red';
+                        document.querySelector('#text2').innerHTML = 'Incorrect.';
+                    }
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                <div>
+                    <h3>What is the capital city of Australia?</h3>
+                </div>
+                <div id="text1"></div>
+                <div>
+                    <button class="incorrect" id="Opt1">Sydney</button>
+                    <button class="incorrect" id="Opt2">Melbourne</button>
+                    <button class="correct" id="Opt3">Canberra</button>
+                    <button class="incorrect" id="Opt4">Brisbane</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+                <div>
+                    <h3>Which country won the 2022 FIFA World Cup?</h3>
+                </div>
+                <div id="text2"></div>
+                <form>
+                    <input autocomplete="off" placeholder="Country Name" type="text">
+                    <button id="check" type="button">Check Answer</button>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>

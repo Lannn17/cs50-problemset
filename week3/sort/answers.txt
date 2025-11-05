@@ -1,0 +1,11 @@
+sort1 uses: Bubble sort
+
+How do you know?: When it runs sorted txt, it is the fastest one even faster than merge sort. Since for bubble sort there is only n times needed.
+
+sort2 uses: Merge sort
+
+How do you know?: Whatever txt it runs, it is fastest. Especially when it runs random50000.txt, it still spends only 0.645s.
+
+sort3 uses: Selection sort
+
+How do you know?: The worst situation and the best situation would spend about the same time, and is slower than sort2.
